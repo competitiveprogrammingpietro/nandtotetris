@@ -1,7 +1,5 @@
-// This file is part of www.nand2tetris.org
-// and the book "The Elements of Computing Systems"
-// by Nisan and Schocken, MIT Press.
-// File name: projects/1/DMux4Way.hdl
+// Pietro Paolini
+// 2/12/2026
 /**
  * 4-way demultiplexor:
  * [a, b, c, d] = [in, 0, 0, 0] if sel = 00
@@ -14,5 +12,9 @@ CHIP DMux4Way {
     OUT a, b, c, d;
 
     PARTS:
-    //// Replace this comment with your code.
+    Not(in=sel[1], out=notSel1);
+    And(a=in, b=notSel1, out=outAndInNotSel1);
+    DMux(in=outAndInNotSel1, sel=sel[0], a=a, b=b);
+    And(a=in, b=sel[1], out=outAndInSel1);
+    DMux(in=outAndInSel1, sel=sel[0],a=c, b=d);
 }
