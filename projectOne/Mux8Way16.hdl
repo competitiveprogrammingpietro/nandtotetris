@@ -1,7 +1,6 @@
-// This file is part of www.nand2tetris.org
-// and the book "The Elements of Computing Systems"
-// by Nisan and Schocken, MIT Press.
-// File name: projects/1/Mux8Way16.hdl
+// Pietro Paolini
+// 2/12/2026
+// Warren B. passed wawy today.
 /**
  * 8-way 16-bit multiplexor:
  * out = a if sel = 000
@@ -20,5 +19,48 @@ CHIP Mux8Way16 {
     OUT out[16];
 
     PARTS:
-    //// Replace this comment with your code.
+    Mux4Way16(a=a, b=b, c=c, d=d, sel=sel[0..1], out=outFirst);
+    Not(in=sel[2], out=notSel2);
+    And16(a=outFirst,
+          b[0]=notSel2,
+          b[1]=notSel2,
+          b[2]=notSel2,
+          b[3]=notSel2,
+          b[4]=notSel2,
+          b[5]=notSel2,
+          b[6]=notSel2,
+          b[7]=notSel2,
+          b[8]=notSel2,
+          b[9]=notSel2,
+          b[10]=notSel2,
+          b[11]=notSel2,
+          b[12]=notSel2,
+          b[13]=notSel2,
+          b[14]=notSel2,
+          b[15]=notSel2,
+          out=andOutFirst);
+
+    Mux4Way16(a=e, b=f, c=g, d=h, sel=sel[0..1], out=outSecond);
+    And16(a=outSecond,
+          b[0]=sel[2],
+          b[1]=sel[2],
+          b[2]=sel[2],
+          b[3]=sel[2],
+          b[4]=sel[2],
+          b[5]=sel[2],
+          b[6]=sel[2],
+          b[7]=sel[2],
+          b[8]=sel[2],
+          b[9]=sel[2],
+          b[10]=sel[2],
+          b[11]=sel[2],
+          b[12]=sel[2],
+          b[13]=sel[2],
+          b[14]=sel[2],
+          b[15]=sel[2],
+          out=andOutSecond);
+    
+    Or16(a=andOutFirst, b=andOutSecond, out=out);
+    
+
 }
