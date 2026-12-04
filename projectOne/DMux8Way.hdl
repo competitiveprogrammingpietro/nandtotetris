@@ -1,7 +1,5 @@
-// This file is part of www.nand2tetris.org
-// and the book "The Elements of Computing Systems"
-// by Nisan and Schocken, MIT Press.
-// File name: projects/1/DMux8Way.hdl
+// Pietro Paolini
+// 4/12/2026
 /**
  * 8-way demultiplexor:
  * [a, b, c, d, e, f, g, h] = [in, 0,  0,  0,  0,  0,  0,  0] if sel = 000
@@ -18,5 +16,16 @@ CHIP DMux8Way {
     OUT a, b, c, d, e, f, g, h;
 
     PARTS:
-    //// Replace this comment with your code.
+
+    // First part we conditionally use s2 to zero in or not depending
+    // on s2's value. An s2 high means we are selecting one pin among
+    // the higher halve
+    Not(in=sel[2], out=NotS2);
+    And(a=in, b=NotS2, out=inAndNotS2);
+    DMux4Way(in=inAndNotS2, sel=sel[0..1], a=a, b=b , c=c , d=d);
+
+    And(a=in, b=sel[2], out=inAndS2);
+    DMux4Way(in=inAndS2, sel=sel[0..1], a=e, b=f , c=g , d=h);
+
+
 }
