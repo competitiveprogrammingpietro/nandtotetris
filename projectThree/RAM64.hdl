@@ -1,0 +1,46 @@
+// Pietro Paolini
+// 7/12/2026
+
+/**
+ * Memory of sixty four 16-bit registers.
+ * If load is asserted, the value of the register selected by
+ * address is set to in; Otherwise, the value does not change.
+ * The value of the selected register is emitted by out.
+ */
+CHIP RAM64 {
+    IN in[16], load, address[6];
+    OUT out[16];
+
+    PARTS:
+
+    DMux8Way(in=load,
+            sel=address[3..5],
+            a=load1,
+            b=load2,
+            c=load3,
+            d=load4,
+            e=load5,
+            f=load6,
+            g=load7,
+            h=load8);
+
+    RAM8(in=in, load=load1, address=address[0..2] , out=outRAM81);
+    RAM8(in=in, load=load2, address=address[0..2] , out=outRAM82);
+    RAM8(in=in, load=load3, address=address[0..2] , out=outRAM83);
+    RAM8(in=in, load=load4, address=address[0..2] , out=outRAM84);
+    RAM8(in=in, load=load5, address=address[0..2] , out=outRAM85);
+    RAM8(in=in, load=load6, address=address[0..2] , out=outRAM86);
+    RAM8(in=in, load=load7, address=address[0..2] , out=outRAM87);
+    RAM8(in=in, load=load8, address=address[0..2] , out=outRAM88);
+    Mux8Way16(a=outRAM81,
+              b=outRAM82,
+              c=outRAM83,
+              d=outRAM84,
+              e=outRAM85,
+              f=outRAM86,
+              g=outRAM87,
+              h=outRAM88,
+              sel=address[3..5],
+              out=out);
+
+}

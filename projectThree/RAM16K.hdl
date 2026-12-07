@@ -1,0 +1,47 @@
+// Pietro Paolini
+// 7/12/2026
+/**
+ * Memory of 16K 16-bit registers.
+ * If load is asserted, the value of the register selected by
+ * address is set to in; Otherwise, the value does not change.
+ * The value of the selected register is emitted by out.
+ */
+CHIP RAM16K {
+    IN in[16], load, address[14];
+    OUT out[16];
+
+    PARTS:
+    DMux8Way(in=load,
+            sel[0]=address[12],
+            sel[1]=address[13],
+            sel[2]=false,
+            a=load1,
+            b=load2,
+            c=load3,
+            d=load4,
+            e=load5,
+            f=load6,
+            g=load7,
+            h=load8);
+    RAM4K(in=in, load=load1, address=address[0..11], out=outRam4K1);
+    RAM4K(in=in, load=load2, address=address[0..11], out=outRam4K2);
+    RAM4K(in=in, load=load3, address=address[0..11], out=outRam4K3);
+    RAM4K(in=in, load=load4, address=address[0..11], out=outRam4K4);
+    RAM4K(in=in, load=load5, address=address[0..11], out=outRam4K5);
+    RAM4K(in=in, load=load6, address=address[0..11], out=outRam4K6);
+    RAM4K(in=in, load=load7, address=address[0..11], out=outRam4K7);
+    RAM4K(in=in, load=load8, address=address[0..11], out=outRam4K8);
+
+    Mux8Way16(a=outRam4K1,
+              b=outRam4K2,
+              c=outRam4K3,
+              d=outRam4K4,
+              e=outRam4K5,
+              f=outRam4K6,
+              g=outRam4K7,
+              h=outRam4K8,
+              sel[0]=address[12],
+              sel[1]=address[13],
+              sel[2]=false,
+              out=out);
+}
