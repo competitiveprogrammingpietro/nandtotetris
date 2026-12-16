@@ -2,6 +2,11 @@
 // Simple program which fills the screen of black pixels if any keyboard is
 // pressed.
 
+// Variables mapping:
+// totalWords          = R16
+// color     	       = R17
+// currentPixelAddress = R18
+// i 		       = R19
 @8192
 D=A
 @totalWords
@@ -10,27 +15,27 @@ M=D
 @color
 M=-1
 
-@current
+@currentPixelAddress
 M=0
 
-//(MAIN_LOOP)
-//@KBD
-//D=M
+(MAIN_LOOP)
+@KBD
+D=M
 
 // If zero no key is pressed then white
-//@WHITE
-//D;JEQ
+@WHITE
+D;JEQ
 
 // Else black
-//(BLACK)
-//@color
-//M=-1
-//@START_COLORING_LOOP
-//0;JMP
+(BLACK)
+@color
+M=-1
+@START_COLORING_LOOP
+0;JMP
 
-//(WHITE)
-//@color
-//M=0
+(WHITE)
+@color
+M=0
 
 (START_COLORING_LOOP)
 // i = 0;
@@ -44,27 +49,26 @@ D=M
 @totalWords
 D=D-M
 
-// Frame colored, go back to main loop
-//@MAIN_LOOP
-//D;JEQ
-
-@tmp
-M=0
+// Job done jump straight back to main loop to fetch the new color state
+@MAIN_LOOP
+D;JEQ
 
 @SCREEN
 D=A
 
 @i
-D=D+M 
+D=D+M           	// D = &SCREEN[i] 
 
-@tmp
+@currentPixelAddress
 M=D
 
 @color
 D=M
 
-@tmp
-M=D // coloring the screen
+// *currentPixelAddress = color
+@currentPixelAddress
+A=M
+M=D
 
 // Increment i
 @i
@@ -72,9 +76,3 @@ M=M+1
 
 @COLORING_LOOP
 0;JMP
-
-
-
-
-
-
